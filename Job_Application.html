@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        .application-form {
+            width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #8fc7ff;
+            border: 2px solid #888;
+            border-radius: 10px;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #b5d8f6;
+        }
+        h1 {
+            text-align: center;
+            color: #0b3d91;
+        }
+        table, th, td {
+            border-collapse: collapse;
+            padding: 10px;
+            border: 2px solid black;
+            width: 100%;
+        }
+        input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #2365c8;
+            border-radius: 25%;
+            color: white;
+            border: 2px solid #3806dd;
+            cursor: pointer;
+        }
+        .error {
+            border: 2px solid red;
+        }
+        .error-text {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Job Application Form</h1>
+
+<div class="application-form">
+    <form id="jobForm" onsubmit="return validateForm();">
+
+        <label>Full Name:</label><br>
+        <input type="text" id="name">
+        <p id="nameError" class="error-text"></p><br>
+
+        <label>Email Address:</label><br>
+        <input type="email" id="email">
+        <p id="emailError" class="error-text"></p><br>
+
+        <label>Phone Number:</label><br>
+        <input type="tel" id="phone">
+        <p id="phoneError" class="error-text"></p><br>
+
+        <label>Address:</label><br>
+        <input type="text" id="address"><br><br>
+
+        <label>Age:</label><br>
+        <input type="number" id="age">
+        <p id="ageError" class="error-text"></p><br>
+
+        <label>Educational Qualification:</label><br>
+        <table>
+            <tr>
+                <th>Education</th>
+                <th>Year of Graduation</th>
+                <th>Percentage / CGPA</th>
+            </tr>
+
+            <tr>
+                <td>HSC</td>
+                <td><input type="text" id="hsc_year"></td>
+                <td><input type="text" id="hsc_per"></td>
+            </tr>
+
+            <tr>
+                <td>SSLC</td>
+                <td><input type="text" id="sslc_year"></td>
+                <td><input type="text" id="sslc_per"></td>
+            </tr>
+
+            <tr>
+                <td>UG</td>
+                <td><input type="text" id="ug_year"></td>
+                <td><input type="text" id="ug_per"></td>
+            </tr>
+        </table><br><br>
+
+        <label>Position Applied For:</label><br>
+        <input type="text" id="position">
+        <p id="positionError" class="error-text"></p><br>
+
+        <label>Upload Resume:</label><br>
+        <input type="file" id="resume" accept=".pdf,.doc,.docx"><br><br>
+
+        <input type="submit" value="Submit Application">
+
+    </form>
+</div>
+
+<script>
+function validateForm() {
+    let valid = true;
+
+    document.querySelectorAll(".error-text").forEach(e => e.innerHTML = "");
+    document.querySelectorAll("input").forEach(i => i.classList.remove("error"));
+
+    const name = document.getElementById("name");
+    if (name.value.trim() === "") {
+        name.classList.add("error");
+        document.getElementById("nameError").innerHTML = "Full name is required";
+        valid = false;
+    }
+
+    const email = document.getElementById("email");
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!emailPattern.test(email.value)) {
+        email.classList.add("error");
+        document.getElementById("emailError").innerHTML = "Enter a valid email";
+        valid = false;
+    }
+
+    const phone = document.getElementById("phone");
+    if (phone.value.length !== 10 || isNaN(phone.value)) {
+        phone.classList.add("error");
+        document.getElementById("phoneError").innerHTML = "Enter a valid 10-digit number";
+        valid = false;
+    }
+
+    const age = document.getElementById("age");
+    if (age.value < 18 || age.value === "") {
+        age.classList.add("error");
+        document.getElementById("ageError").innerHTML = "Age must be 18 or above";
+        valid = false;
+    }
+
+    const position = document.getElementById("position");
+    if (position.value.trim() === "") {
+        position.classList.add("error");
+        document.getElementById("positionError").innerHTML = "Position is required";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
